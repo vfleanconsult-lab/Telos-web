@@ -1,10 +1,13 @@
 import { env } from '../../../lib/env'
 import type { APIRoute } from 'astro'
 import { getSupabaseAdmin } from '../../../lib/supabase'
+import { esAdmin, noAutorizado } from '../../../lib/sesion'
 import { Resend } from 'resend'
 import { emailEvaluador } from '../../../data/email-evaluador'
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, cookies }) => {
+  if (!(await esAdmin(cookies))) return noAutorizado()
+
   const { evaluacion_id, nombre, email } = await request.json()
 
   if (!evaluacion_id || !nombre || !email) {

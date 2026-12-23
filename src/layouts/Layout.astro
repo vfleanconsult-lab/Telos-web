@@ -22,6 +22,9 @@ const {
   jsonLd,
 } = Astro.props;
 
+// Las URL de evaluación llevan enlaces personales: no se envían a Google Analytics
+const conAnalitica = !Astro.url.pathname.startsWith('/evaluacion');
+
 const siteName  = 'Telos Consultoría';
 const fullTitle = `${title} | ${siteName}`;
 ---
@@ -64,7 +67,7 @@ const fullTitle = `${title} | ${siteName}`;
     <CookieBanner />
 
     <!-- GA4 — carga solo si el visitante aceptó todas las cookies -->
-    <script is:inline>
+    {conAnalitica && <script is:inline>
       (function () {
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
@@ -88,6 +91,6 @@ const fullTitle = `${title} | ${siteName}`;
           if (e.detail.level === 'all') loadGA();
         });
       })();
-    </script>
+    </script>}
   </body>
 </html>

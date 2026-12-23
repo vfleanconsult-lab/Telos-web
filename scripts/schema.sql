@@ -60,3 +60,10 @@ CREATE TABLE IF NOT EXISTS admin_credenciales (
   updated_at    TIMESTAMPTZ DEFAULT now(),
   CONSTRAINT admin_credenciales_single_row CHECK (id = 1)
 );
+
+-- Row Level Security: sin políticas, solo la service_role (servidor) puede leer o escribir
+ALTER TABLE evaluaciones       ENABLE ROW LEVEL SECURITY;
+ALTER TABLE evaluadores        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE respuestas         ENABLE ROW LEVEL SECURITY;
+ALTER TABLE consenso           ENABLE ROW LEVEL SECURITY;
+ALTER TABLE admin_credenciales ENABLE ROW LEVEL SECURITY;

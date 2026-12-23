@@ -1,7 +1,10 @@
 import type { APIRoute } from 'astro'
 import { getSupabaseAdmin } from '../../../lib/supabase'
+import { esAdmin, noAutorizado } from '../../../lib/sesion'
 
-export const DELETE: APIRoute = async ({ request }) => {
+export const DELETE: APIRoute = async ({ request, cookies }) => {
+  if (!(await esAdmin(cookies))) return noAutorizado()
+
   const { evaluador_id } = await request.json()
 
   if (!evaluador_id) {

@@ -78,5 +78,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
   for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
     if (!response.headers.has(key)) response.headers.set(key, value);
   }
+  // Evaluación: contiene datos de clientes y enlaces personales; no guardar en caché ni indexar
+  if (/^\/(api\/)?evaluacion(\/|$)/.test(pathname)) {
+    response.headers.set('Cache-Control', 'no-store');
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
   return response;
 });

@@ -1,10 +1,9 @@
 import type { APIRoute } from 'astro'
 import { getSupabaseAdmin } from '../../../../lib/supabase'
+import { esAdmin, noAutorizado } from '../../../../lib/sesion'
 
 export const GET: APIRoute = async ({ params, cookies }) => {
-  if (cookies.get('eval_admin')?.value !== 'authenticated') {
-    return new Response(JSON.stringify({ error: 'No autorizado' }), { status: 401 })
-  }
+  if (!(await esAdmin(cookies))) return noAutorizado()
 
   const { evalId } = params
   if (!evalId) return new Response(JSON.stringify({ error: 'ID requerido' }), { status: 400 })

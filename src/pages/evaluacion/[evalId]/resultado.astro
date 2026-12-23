@@ -1,7 +1,12 @@
 ---
 import Layout from '../../../layouts/Layout.astro'
 import { getSupabaseAdmin } from '../../../lib/supabase'
+import { esAdmin } from '../../../lib/sesion'
 import { RUBRICA, indiceLabel } from '../../../data/rubrica'
+
+if (!(await esAdmin(Astro.cookies))) {
+  return Astro.redirect('/evaluacion/admin')
+}
 
 const { evalId } = Astro.params
 const supabase = getSupabaseAdmin()
