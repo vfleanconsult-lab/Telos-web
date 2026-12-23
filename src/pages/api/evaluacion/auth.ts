@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 import { getSupabaseAdmin } from '../../../lib/supabase'
 import { verifyPassword } from '../../../lib/password'
+import { iniciarSesionAdmin } from '../../../lib/sesion'
 
 export const POST: APIRoute = async ({ request, cookies }) => {
   const { password } = await request.json()
@@ -12,13 +13,8 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     .eq('id', 1)
     .single()
 
-  if (data && verifyPassword(password, data.password_hash)) {
-    cookies.set('eval_admin', 'authenticated', {
-      httpOnly: true,
-      sameSite: 'strict',
-      path: '/',
-      maxAge: 60 * 60 * 8
-    })
+  if (data && typeof password === 'string' && verifyPassword(password, data.password_hash)) {
+    iniciarSesionAdmin(cookies, data.password_hash)
     return new Response(JSON.stringify({ ok: true }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' }

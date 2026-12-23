@@ -1,7 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 
-const token = Astro.url.searchParams.get('token') ?? ''
+const tokenParam = Astro.url.searchParams.get('token') ?? ''
+// Solo se acepta el formato UUID que genera solicitar-reset
+const token = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(tokenParam) ? tokenParam : ''
 ---
 <Layout title="Restablecer contraseña — Panel Admin" description="Define una nueva contraseña para el panel de administración.">
   <div class="min-h-screen bg-dust-grey flex items-center justify-center px-4">

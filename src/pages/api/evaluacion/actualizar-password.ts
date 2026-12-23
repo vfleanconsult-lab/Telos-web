@@ -5,7 +5,7 @@ import { hashPassword } from '../../../lib/password'
 export const POST: APIRoute = async ({ request }) => {
   const { token, password } = await request.json()
 
-  if (!token || !password || password.length < 8) {
+  if (!token || typeof password !== 'string' || password.length < 8) {
     return new Response(JSON.stringify({ ok: false, error: 'Datos inválidos' }), { status: 400 })
   }
 

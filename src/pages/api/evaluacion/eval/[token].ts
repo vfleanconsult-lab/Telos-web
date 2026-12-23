@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ params }) => {
   const { data: evaluador, error: evError } = await supabase
     .from('evaluadores')
     .select(`
-      id, nombre, email, token, evaluacion_id,
+      id, nombre, email, token,
       evaluaciones ( nombre_empresa, fecha_evaluacion, rut_empresa )
     `)
     .eq('token', token)
@@ -33,8 +33,7 @@ export const GET: APIRoute = async ({ params }) => {
       id: evaluador.id,
       nombre: evaluador.nombre,
       email: evaluador.email,
-      token: evaluador.token,
-      evaluacion_id: evaluador.evaluacion_id
+      token: evaluador.token
     },
     evaluacion: evaluador.evaluaciones,
     respuestas: respuestas ?? []

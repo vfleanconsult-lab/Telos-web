@@ -1,8 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 import { getSupabaseAdmin } from '../../lib/supabase'
+import { esAdmin } from '../../lib/sesion'
 
-const isAuth = Astro.cookies.get('eval_admin')?.value === 'authenticated'
+const isAuth = await esAdmin(Astro.cookies)
 
 let evaluaciones: any[] = []
 if (isAuth) {

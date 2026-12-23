@@ -1,8 +1,11 @@
 import type { APIRoute } from 'astro'
 import { getSupabaseAdmin } from '../../../../lib/supabase'
+import { esAdmin, noAutorizado } from '../../../../lib/sesion'
 import { RUBRICA, indiceLabel } from '../../../../data/rubrica'
 
-export const GET: APIRoute = async ({ params }) => {
+export const GET: APIRoute = async ({ params, cookies }) => {
+  if (!(await esAdmin(cookies))) return noAutorizado()
+
   const { evalId } = params
   if (!evalId) return new Response(JSON.stringify({ error: 'ID requerido' }), { status: 400 })
 

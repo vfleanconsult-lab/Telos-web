@@ -185,6 +185,16 @@ Todos los emails incluyen el enlace personal del evaluador para retomar o correg
 La contraseña de `/evaluacion/admin` se guarda hasheada (scrypt, `src/lib/password.ts`) en la tabla
 `admin_credenciales` (fila única, `id = 1`) — ya no es un secreto plano en variable de entorno.
 
+### Sesión y acceso
+
+- `src/lib/sesion.ts` centraliza la sesión del panel: `iniciarSesionAdmin()` al entrar y `esAdmin()` para verificar.
+  La cookie va firmada, dura 8 horas y deja de servir al cambiar la contraseña.
+- Toda página o endpoint que muestre o modifique datos de una evaluación debe llamar a `esAdmin()` al inicio.
+  Las excepciones son las rutas del evaluador, que se validan con su token personal y solo devuelven sus propios datos.
+- El informe (`/evaluacion/[evalId]/resultado`) requiere sesión. Al cliente se le entrega en PDF con "Imprimir / PDF".
+- Las rutas de evaluación no se guardan en caché, no se indexan y no cargan Google Analytics.
+- Las tablas llevan Row Level Security sin políticas (ver `scripts/schema.sql`): solo accede el servidor.
+
 ### Recuperación de contraseña
 
 1. En el login (`admin.astro`) hay un botón "¿Olvidaste tu contraseña?" → `POST /api/evaluacion/solicitar-reset`

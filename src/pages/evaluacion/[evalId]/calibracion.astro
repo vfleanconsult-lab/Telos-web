@@ -1,9 +1,10 @@
 ---
 import Layout from '../../../layouts/Layout.astro'
 import { getSupabaseAdmin } from '../../../lib/supabase'
+import { esAdmin } from '../../../lib/sesion'
 import { RUBRICA, TOTAL_PRACTICAS } from '../../../data/rubrica'
 
-if (Astro.cookies.get('eval_admin')?.value !== 'authenticated') {
+if (!(await esAdmin(Astro.cookies))) {
   return Astro.redirect('/evaluacion/admin')
 }
 
